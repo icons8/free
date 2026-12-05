@@ -3,7 +3,6 @@ namespace Free.Schema;
 /// <summary>
 /// Information about auto generated texts.
 /// </summary>
-[LunacySpecific]
 public class DataInfo
 {
     /// <summary>

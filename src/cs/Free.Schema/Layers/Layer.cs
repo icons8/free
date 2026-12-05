@@ -147,38 +147,31 @@ public abstract class Layer
     /// <summary>
     /// Identifier of a photo from the Lunacy gallery.
     /// </summary>
-    [LunacySpecific]
     public string? PhotoId { get; set; }
     /// <summary>
     /// Identifier of an illustraion from the Lunacy gallery.
     /// </summary>
-    [LunacySpecific]
     public string? IllustrationId { get; set; }
 
     /// <summary>
     /// Identifier of an icon from the Lunacy gallery.
     /// </summary>
-    [LunacySpecific]
     public string? IconId { get; set; }
     /// <summary>
     /// Identifier of a Lunacy-generated avatar.
     /// </summary>
-    [LunacySpecific]
     public string? AvatarId { get; set; }
     /// <summary>
     /// Information about auto generated texts.
     /// </summary>
-    [LunacySpecific]
     public DataInfo? Data { get; set; }
     /// <summary>
     /// If the image has been upscaled in Lunacy.
     /// </summary>
-    [LunacySpecific]
     public bool Upscaled { get; set; }
     /// <summary>
     /// Background removal procedure info.
     /// </summary>
-    [LunacySpecific]
     public BackgroundRemovalState BackgroundRemove { get; set; }
     
     /// <summary>

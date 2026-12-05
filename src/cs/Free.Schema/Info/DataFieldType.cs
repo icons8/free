@@ -3,7 +3,6 @@ namespace Free.Schema;
 /// <summary>
 /// Defines the type of generated text.
 /// </summary>
-[LunacySpecific]
 public enum DataFieldType : byte
 {
     Unknown,

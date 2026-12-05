@@ -16,7 +16,6 @@ public class Page
     /// <summary>
     /// Whether the page name was explicitly set by the user.
     /// </summary>
-    [LunacySpecific]
     public bool NameFixed { get; set; }
 
     /// <summary>
@@ -36,7 +35,6 @@ public class Page
     /// <summary>
     /// Persistent distance measurements created on the page.
     /// </summary>
-    [LunacySpecific]
     public List<Measurement> Measurements { get; } = new();
     
     /// <summary>

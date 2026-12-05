@@ -151,7 +151,6 @@ public static class GenerateDocumentationScript
     {
         return items
             .OrderBy(x => x.Attributes.Any(a => a is SketchCompatibilityAttribute))
-            .ThenBy(x => x.Attributes.Any(a => a is LunacySpecificAttribute))
             .ThenBy(x => x.Type)
             .ThenBy(x => x.ObjectType != typeof(Layer))
             .ThenBy(x => x.ObjectType != typeof(Frame))

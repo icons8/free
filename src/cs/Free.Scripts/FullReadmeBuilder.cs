@@ -27,10 +27,6 @@ public class FullReadmeBuilder
                 _sb.Append(" _//Sketch Compatibility_");
             }
 
-            if (item.Attributes.OfType<LunacySpecificAttribute>().Any())
-            {
-                _sb.Append(" _//Lunacy Specific_");
-            }
             _sb.AppendLine();
             if (item.Summary.Length > 0)
             {
@@ -66,9 +62,6 @@ public class FullReadmeBuilder
         var sketchFields = item.Childs
             .Where(x => x.Attributes.OfType<SketchCompatibilityAttribute>().Any())
             .ToArray();
-        var lunacyFields = item.Childs
-            .Where(x => x.Attributes.OfType<LunacySpecificAttribute>().Any())
-            .ToArray();
 
         if (basicFields.Length > 0)
         {
@@ -86,19 +79,6 @@ public class FullReadmeBuilder
             _sb.AppendLine();
         }
 
-        if (lunacyFields.Length > 0)
-        {
-            _sb.AppendLine("<details>");
-            _sb.AppendLine("<summary>Lunacy specific</summary>");
-            _sb.AppendLine();
-            foreach (var child in lunacyFields)
-            {
-                PrintField(child, item.Type);
-            }
-            _sb.AppendLine("</details>");
-            _sb.AppendLine();
-        }
-        
         if (sketchFields.Length > 0)
         {
             _sb.AppendLine("<details>");

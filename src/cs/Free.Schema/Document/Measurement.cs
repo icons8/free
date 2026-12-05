@@ -3,7 +3,6 @@ namespace Free.Schema;
 /// <summary>
 /// Side of a layer bound used as a measurement endpoint.
 /// </summary>
-[LunacySpecific]
 public enum SideType : byte
 {
     /// <summary>
@@ -27,7 +26,6 @@ public enum SideType : byte
 /// <summary>
 /// A persistent distance measurement between two layers.
 /// </summary>
-[LunacySpecific]
 public class Measurement
 {
     /// <summary>

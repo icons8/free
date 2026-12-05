@@ -20,8 +20,7 @@ public class LlmReadmeBuilder
         _sb.Append(File.ReadAllText(PathHelper.FindPath("LlmHeader.md")));
         foreach (var item in _items)
         {
-            if (item.Attributes.OfType<SketchCompatibilityAttribute>().Any() ||
-                item.Attributes.OfType<LunacySpecificAttribute>().Any())
+            if (item.Attributes.OfType<SketchCompatibilityAttribute>().Any())
             {
                 continue;
             }
