@@ -1091,7 +1091,7 @@ Defines auto layout settings.
 * Wrap: [bool](#bool) = `false` - if wrapping is enabled.
 
 ### <a name="BlurEffect"></a>BlurEffect
-Defines the settings of a blur or glass effect. Glass uses its own frost radius; Radius applies to other blur types.
+Defines the settings of a blur or glass effect. Glass uses its frost radius. Progressive blur uses the radii of its stops. Other blur types use Radius.
 
 * Saturation: [float](#float) = `1` - saturation. Only for background blur.
 * Radius: [float](#float) = `10` - blur Radius.
@@ -1114,6 +1114,14 @@ Defines the settings of a blur or glass effect. Glass uses its own frost radius;
 * Center: [Point](#Point) = `[0.5,0.5]` - zoom Blur Center
 * Enabled: [bool](#bool) = `true` - if the blur is enabled.
 * Type: [BlurType](#BlurType) = `Gaussian` - sets the blur type.
+
+<details>
+<summary>Lunacy specific</summary>
+
+* ProgressiveFrom: [Point](#Point) = `[0.5,0]` - start of the progressive layer blur axis, in coordinates relative to the layer bounds.
+* ProgressiveTo: [Point](#Point) = `[0.5,1]` - end of the progressive layer blur axis, in coordinates relative to the layer bounds.
+* ProgressivePoints: [ProgressiveBlurPoint[]](#ProgressiveBlurPoint) - radius stops along the progressive layer blur axis. If omitted, the stops are radius 0 at position 0 and radius 5 at position 1.
+</details>
 
 ### <a name="Document"></a>Document
 The document's .json structure.
@@ -1568,6 +1576,12 @@ Defines the blur type.
 * `3` Background - background blur.
 * `4` Glass - glass effect with refraction, lighting, dispersion, and background frost.
 
+<details>
+<summary>Lunacy specific</summary>
+
+* `5` Progressive - layer blur with a radius that varies along an axis.
+</details>
+
 ### <a name="BoolOp"></a>BoolOp Enum
 Types of boolean operations used to combine shapes.
 
@@ -1920,6 +1934,12 @@ A persistent distance measurement between two layers. _//Lunacy Specific_
 * StartPos: [float](#float) = `0` - normalized position along the start bound.
 * Text: [string](#string) - optional custom measurement label.
 
+### <a name="ProgressiveBlurPoint"></a>ProgressiveBlurPoint
+A radius stop on a progressive layer blur axis. _//Lunacy Specific_
+
+* Position: [float](#float) = `0` - fraction along the blur axis, from 0 at its start to 1 at its end.
+* Radius: [float](#float) = `0` - blur radius at this position in document units.
+
 ### <a name="BackgroundRemovalState"></a>BackgroundRemovalState Enum
 Background removal procedure info. _//Lunacy Specific_
 
@@ -2033,6 +2053,10 @@ Controls the use of suffixes/prefixes in the names of export files. _//Sketch Co
 * `2` PrimaryPrefix - indicates that the file name comes with a user-defined prefix.
 
 ## Changelog
+
+### Version 13 - 05.12.2026
+* Added progressive layer blur (`type: 5`) to layers, effect styles, and component effect overrides. Glass retains `type: 4`.
+* Progressive blur records its axis as `progressiveFrom` and `progressiveTo`, and its radius stops as `progressivePoints`. Earlier readers do not support this effect.
 
 ### Version 12 - 28.10.2026
 * Added distinct component override references for border, effect, text, and guide styles: `borderStyleId`, `effectStyleId`, `textStyleLinkId`, and `guideStyleId`.

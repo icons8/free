@@ -1,6 +1,6 @@
 namespace Free.Schema;
 /// <summary>
-/// Defines the settings of a blur or glass effect. Glass uses its own frost radius; Radius applies to other blur types.
+/// Defines the settings of a blur or glass effect. Glass uses its frost radius. Progressive blur uses the radii of its stops. Other blur types use Radius.
 /// </summary>
 public sealed class BlurEffect
 {
@@ -80,6 +80,22 @@ public sealed class BlurEffect
     /// Zoom Blur Center
     /// </summary>
     public Point Center { get; set; } = new Point(0.5f, 0.5f);
+    /// <summary>
+    /// Start of the progressive layer blur axis, in coordinates relative to the layer bounds.
+    /// </summary>
+    [LunacySpecific]
+    public Point ProgressiveFrom { get; set; } = new(0.5f, 0);
+    /// <summary>
+    /// End of the progressive layer blur axis, in coordinates relative to the layer bounds.
+    /// </summary>
+    [LunacySpecific]
+    public Point ProgressiveTo { get; set; } = new(0.5f, 1);
+    /// <summary>
+    /// Radius stops along the progressive layer blur axis. If omitted, the stops are radius 0 at position 0 and radius 5 at position 1.
+    /// </summary>
+    [LunacySpecific]
+    public List<ProgressiveBlurPoint> ProgressivePoints { get; } =
+        [new() { Position = 0, Radius = 0 }, new() { Position = 1, Radius = 5 }];
     /// <summary>
     /// If the blur is enabled.
     /// </summary>
