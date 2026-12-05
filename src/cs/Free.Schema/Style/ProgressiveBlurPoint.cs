@@ -12,7 +12,7 @@ public sealed class ProgressiveBlurPoint
     public float Position { get; set; }
 
     /// <summary>
-    /// Blur radius at this position in document units.
+    /// Blur radius at this position, from 0 to 1024 document units.
     /// </summary>
     public float Radius { get; set; }
 }
