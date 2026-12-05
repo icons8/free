@@ -54,6 +54,13 @@ Has all properties of `Layer`, plus:
 * bool stretchWidth = false - determines if the layer should stretch width (auto layout).
 * bool stretchHeight = false - determines whether a layer should stretch height (auto layout).
 * bool absolutePos = false - enables absolute position for the layer (auto layout).
+* string photoId
+* string illustrationId
+* string iconId
+* string avatarId
+* DataInfo data
+* bool upscaled = false
+* BackgroundRemovalState backgroundRemove = 0
 * float opacity = 1
 * PathFillType winding = 1
 * Fill tint
@@ -222,6 +229,12 @@ Has all properties of `Argument`, plus:
 * GUID glassSplayId
 * BlurType type = 0
 
+## DataInfo — Information about auto generated texts.
+
+* DataType type = 0
+* DataFieldType field = 0
+* string format
+
 ## ExportOption
 
 * string format = "PNG"
@@ -278,6 +291,15 @@ Has all properties of `Argument`, plus:
 * bool underline = false
 * bool strikethrough = false
 
+## Measurement — A persistent distance measurement between two layers.
+
+* GUID start
+* GUID end
+* SideType startSide = 0
+* SideType endSide = 0
+* float startPos = 0
+* string text
+
 ## Pattern — Defines the image fill options.
 
 * PatternFillType type = 1
@@ -314,6 +336,13 @@ Has all properties of `Argument`, plus:
 6. square
 7. squareFilled
 
+## Enum BackgroundRemovalState — Background removal procedure info.
+
+0. none
+1. inProgress
+2. done
+3. failed
+
 ## Enum BlurType
 
 0. gaussian
@@ -345,6 +374,54 @@ Has all properties of `Argument`, plus:
 3. disconnected
 4. onlyFrom
 5. onlyTo
+
+## Enum DataFieldType — Defines the type of generated text.
+
+0. unknown
+1. fullName
+2. firstName
+3. lastName
+4. phone
+5. email
+6. fullAddress
+7. state
+8. city
+9. zipCode
+10. theme
+11. header
+12. paragraph
+13. company
+14. department
+15. jobTitle
+16. amount
+17. creditCard
+18. day
+19. dayOfWeek
+20. year
+21. month
+22. dateSlash
+23. dateDot
+24. dateFull
+25. time12
+26. time24
+27. country
+28. language
+29. url
+30. userName
+31. fileName
+
+## Enum DataType — Defines the category of generated text.
+
+0. unknown
+1. address
+2. article
+3. business
+4. country
+5. date
+6. language
+7. person
+8. technology
+9. time
 
 ## Enum FillType
 
@@ -414,6 +491,13 @@ Has all properties of `Argument`, plus:
 0. scale
 1. width
 2. height
+
+## Enum SideType — Side of a layer bound used as a measurement endpoint.
+
+0. left
+1. right
+2. top
+3. bottom
 
 ## Enum TextBehavior — Defines textbox behavior options.
 
