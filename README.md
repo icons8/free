@@ -1938,7 +1938,7 @@ A persistent distance measurement between two layers. _//Lunacy Specific_
 A radius stop on a progressive layer blur axis. _//Lunacy Specific_
 
 * Position: [float](#float) = `0` - fraction along the blur axis, from 0 at its start to 1 at its end.
-* Radius: [float](#float) = `0` - blur radius at this position in document units.
+* Radius: [float](#float) = `0` - blur radius at this position, from 0 to 1024 document units.
 
 ### <a name="BackgroundRemovalState"></a>BackgroundRemovalState Enum
 Background removal procedure info. _//Lunacy Specific_
