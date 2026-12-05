@@ -1,5 +1,9 @@
 ## Changelog
 
+### Version 13 - 05.12.2026
+* Added progressive layer blur (`type: 5`) to layers, effect styles, and component effect overrides. Glass retains `type: 4`.
+* Progressive blur records its axis as `progressiveFrom` and `progressiveTo`, and its radius stops as `progressivePoints`. Earlier readers do not support this effect.
+
 ### Version 12 - 28.10.2026
 * Added distinct component override references for border, effect, text, and guide styles: `borderStyleId`, `effectStyleId`, `textStyleLinkId`, and `guideStyleId`.
 * Omitting a style-reference field inherits the source link. An explicit all-zero GUID removes the link for that slot.
