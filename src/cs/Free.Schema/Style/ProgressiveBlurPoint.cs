@@ -3,7 +3,6 @@ namespace Free.Schema;
 /// <summary>
 /// A radius stop on a progressive layer blur axis.
 /// </summary>
-[LunacySpecific]
 public sealed class ProgressiveBlurPoint
 {
     /// <summary>

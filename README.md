@@ -343,6 +343,13 @@ Base class for any layer on a canvas.
 * Custom: [[string,string]](#[string,string) - key/Value map for custom properties of a layer. Similar to UserInfo is Sketch and PluginData in Figma.
 * Themes: [ThemeSelection[]](#ThemeSelection) - variable themes selections.
 * Binds: [Bind[]](#Bind) - binds of variables to target fields like: fontSize, cornerRadius, thickness, etc.
+* PhotoId: [string](#string) - identifier of a photo from the Lunacy gallery.
+* IllustrationId: [string](#string) - identifier of an illustraion from the Lunacy gallery.
+* IconId: [string](#string) - identifier of an icon from the Lunacy gallery.
+* AvatarId: [string](#string) - identifier of a Lunacy-generated avatar.
+* Data: [DataInfo](#DataInfo) - information about auto generated texts.
+* Upscaled: [bool](#bool) = `false` - if the image has been upscaled in Lunacy.
+* BackgroundRemove: [BackgroundRemovalState](#BackgroundRemovalState) = `None` - background removal procedure info.
 * FillsId: [GUID](#GUID) - color style id for fills.
 * BordersId: [GUID](#GUID) - color style id for borders.
 * EffectsId: [GUID](#GUID) - effect style id.
@@ -366,18 +373,6 @@ Base class for any layer on a canvas.
 * ImageFilters: [ImageFilters](#ImageFilters) - filters applied to an image (hue, saturartion, etc.), if any.
 * CornerRadius: [float[]](#float) = `float[4]` - sets the corner radius of the frame/instance/component/states/section.
 * SmoothCorners: [bool](#bool) = `false` - enables smooth rounded corners like in iOS interfaces.
-
-<details>
-<summary>Lunacy specific</summary>
-
-* PhotoId: [string](#string) - identifier of a photo from the Lunacy gallery.
-* IllustrationId: [string](#string) - identifier of an illustraion from the Lunacy gallery.
-* IconId: [string](#string) - identifier of an icon from the Lunacy gallery.
-* AvatarId: [string](#string) - identifier of a Lunacy-generated avatar.
-* Data: [DataInfo](#DataInfo) - information about auto generated texts.
-* Upscaled: [bool](#bool) = `false` - if the image has been upscaled in Lunacy.
-* BackgroundRemove: [BackgroundRemovalState](#BackgroundRemovalState) = `None` - background removal procedure info.
-</details>
 
 ### <a name="Frame"></a>Frame
 A frame is a special type of layers that serves as a container for other layers or layer groups. Frames are a must for auto-layout and prototypes.
@@ -688,8 +683,8 @@ Defines boolean component property of components and states.
 Has all properties of [`ComponentPropertyBase`](#ComponentPropertyBase), plus:
 
 * _t: [string](#string) = `BOOL` - object type.
-* Value: [bool](#bool) = `false` - initial Value.
-* ValueId: [GUID](#GUID) - boolean variable ID.
+* Value: [bool](#bool) = `false` - initial literal value, also used when the referenced variable is unavailable.
+* ValueId: [GUID](#GUID) - live boolean variable ID. Omitted after the variable is deleted; Value remains the literal fallback.
 
 ### <a name="SlotComponentProperty"></a>SlotComponentProperty
 Defines slot component property of components and states.
@@ -706,8 +701,8 @@ Defines state(variant) component property of components and states. Can be assig
 Has all properties of [`ComponentPropertyBase`](#ComponentPropertyBase), plus:
 
 * _t: [string](#string) = `STATE` - object type.
-* Value: [string](#string) - initial Value.
-* ValueId: [GUID](#GUID) - string variable ID.
+* Value: [string](#string) - initial literal value, also used when the referenced variable is unavailable.
+* ValueId: [GUID](#GUID) - live text variable ID. Omitted after the variable is deleted; Value remains the literal fallback.
 * Values: [string[]](#string) - preferred Values.
 
 ### <a name="SwapComponentProperty"></a>SwapComponentProperty
@@ -725,8 +720,8 @@ Defines text component property of components and states.
 Has all properties of [`ComponentPropertyBase`](#ComponentPropertyBase), plus:
 
 * _t: [string](#string) = `TEXT` - object type.
-* Value: [string](#string) - initial Value.
-* ValueId: [GUID](#GUID) - string variable ID.
+* Value: [string](#string) - initial literal value, also used when the referenced variable is unavailable.
+* ValueId: [GUID](#GUID) - live text variable ID. Omitted after the variable is deleted; Value remains the literal fallback.
 
 ### <a name="ComponentPropertyBase"></a>ComponentPropertyBase
 Defines component property of components and states.
@@ -1062,11 +1057,11 @@ Has all properties of [`Argument`](#Argument), plus:
 Expression Argument. Value or Variable or Expression. Please note that only one type of value can be present: just a bool/text/number, a numberId with an optional number fallback, just a boolId or textId, just a ref, just a componentId, a list of variable font axis values, or a func with args.
 
 * Bool: [bool?](#bool) - boolean value
-* BoolId: [GUID?](#GUID) - id of a boolean variable
+* BoolId: [GUID?](#GUID) - reference to a live boolean variable. Deleted references are saved as Bool instead.
 * Number: [float?](#float) - number value
 * NumberId: [GUID?](#GUID) - id of a number variable
 * Text: [string](#string) - text value
-* TextId: [GUID?](#GUID) - id of a Text variable
+* TextId: [GUID?](#GUID) - reference to a live text variable. Deleted references are saved as Text instead.
 * ComponentId: [GUID?](#GUID) - id of a component.
 * Map: [MapEntry[]](#MapEntry) - map. Used for state binds.
 * VariationValues: [FontVariationValue[]](#FontVariationValue) - variable font axis values. Each entry contains an axis tag and a number or number variable.
@@ -1112,16 +1107,18 @@ Defines the settings of a blur or glass effect. Glass uses its frost radius. Pro
 * GlassFrostId: [GUID](#GUID) - float variable identifier for GlassFrost. Numeric values provide fallbacks; percentage variables use 0 to 100.
 * GlassSplayId: [GUID](#GUID) - float variable identifier for GlassSplay. Numeric values provide fallbacks; percentage variables use 0 to 100.
 * Center: [Point](#Point) = `[0.5,0.5]` - zoom Blur Center
-* Enabled: [bool](#bool) = `true` - if the blur is enabled.
-* Type: [BlurType](#BlurType) = `Gaussian` - sets the blur type.
-
-<details>
-<summary>Lunacy specific</summary>
-
 * ProgressiveFrom: [Point](#Point) = `[0.5,0]` - start of the progressive layer blur axis, in coordinates relative to the layer bounds.
 * ProgressiveTo: [Point](#Point) = `[0.5,1]` - end of the progressive layer blur axis, in coordinates relative to the layer bounds.
 * ProgressivePoints: [ProgressiveBlurPoint[]](#ProgressiveBlurPoint) - radius stops along the progressive layer blur axis. If omitted, the stops are radius 0 at position 0 and radius 5 at position 1.
-</details>
+* Enabled: [bool](#bool) = `true` - if the blur is enabled.
+* Type: [BlurType](#BlurType) = `Gaussian` - sets the blur type.
+
+### <a name="DataInfo"></a>DataInfo
+Information about auto generated texts.
+
+* Type: [DataType](#DataType) = `Unknown` - category of generated text (person, address, date, etc.).
+* Field: [DataFieldType](#DataFieldType) = `Unknown` - type of generated text (full name or first name, city or ZIP code, etc.).
+* Format: [string](#string) - format for Data Type. Used for Date/Time values.
 
 ### <a name="Document"></a>Document
 The document's .json structure.
@@ -1238,6 +1235,16 @@ Style (bold, italic, etc.) applied to a part of text or single word within a tex
 * BaselinePos: [BaselinePosition](#BaselinePosition) = `Normal` - text position against the baseline.
 * Binds: [Bind[]](#Bind) - binds of variables to target fields like: fontSize, fontWeight, etc.
 
+### <a name="Measurement"></a>Measurement
+A persistent distance measurement between two layers.
+
+* Start: [GUID](#GUID) - identifier of the layer at the start of the measurement.
+* End: [GUID](#GUID) - identifier of the layer at the end of the measurement.
+* StartSide: [SideType](#SideType) = `Left` - bound side used on the start layer.
+* EndSide: [SideType](#SideType) = `Left` - bound side used on the end layer.
+* StartPos: [float](#float) = `0` - normalized position along the start bound.
+* Text: [string](#string) - optional custom measurement label.
+
 ### <a name="Meta"></a>Meta
 Contains metadata about the document.
 
@@ -1332,19 +1339,14 @@ Document page properties.
 
 * Id: [GUID](#GUID) - unique page ID.
 * Name: [string](#string) - page name.
+* NameFixed: [bool](#bool) = `false` - whether the page name was explicitly set by the user.
 * Background: [Color](#Color) = `00000000` - canvas color.
 * ComponentPage: [bool](#bool) = `false` - if the page is used to store components.
 * Rulers: [Rulers](#Rulers) - rulers applied by the user.
+* Measurements: [Measurement[]](#Measurement) - persistent distance measurements created on the page.
 * Origin: [Point](#Point) = `[0,0]` - point where the user left off the page.
 * Zoom: [float](#float) = `1` - zoom scale last applied to the page.
 * Layers: [Layer[]](#Layer) - list of layers in the page.
-
-<details>
-<summary>Lunacy specific</summary>
-
-* NameFixed: [bool](#bool) = `false` - whether the page name was explicitly set by the user.
-* Measurements: [Measurement[]](#Measurement) - persistent distance measurements created on the page.
-</details>
 
 ### <a name="Pattern"></a>Pattern
 Defines the image fill options.
@@ -1354,6 +1356,12 @@ Defines the image fill options.
 * Rotation: [float](#float) = `0` - image rotation value, in degrees. Applicable to all types, except for crop.
 * TileScale: [float](#float) = `1` - tile scale value. Applicable to the tile type only.
 * Transform: [Matrix?](#Matrix) - defines how the image is cropped. Applicable to the crop type only.
+
+### <a name="ProgressiveBlurPoint"></a>ProgressiveBlurPoint
+A radius stop on a progressive layer blur axis.
+
+* Position: [float](#float) = `0` - fraction along the blur axis, from 0 at its start to 1 at its end.
+* Radius: [float](#float) = `0` - blur radius at this position, from 0 to 1024 document units.
 
 ### <a name="PrototypeViewport"></a>PrototypeViewport
 This is a frame preset. Also used to determine viewport size for a large frame to scroll it properly.
@@ -1500,6 +1508,14 @@ Defines the appearance of arrowheads.
 * `6` Square - square arrowhead.
 * `7` SquareFilled - filled square arrowhead.
 
+### <a name="BackgroundRemovalState"></a>BackgroundRemovalState Enum
+Background removal procedure info.
+
+* `0` None
+* `1` InProgress
+* `2` Done
+* `3` Failed
+
 ### <a name="BaselinePosition"></a>BaselinePosition Enum
 Defines text position against the baseline.
 
@@ -1575,12 +1591,7 @@ Defines the blur type.
 * `2` Zoom - zoom blur.
 * `3` Background - background blur.
 * `4` Glass - glass effect with refraction, lighting, dispersion, and background frost.
-
-<details>
-<summary>Lunacy specific</summary>
-
 * `5` Progressive - layer blur with a radius that varies along an axis.
-</details>
 
 ### <a name="BoolOp"></a>BoolOp Enum
 Types of boolean operations used to combine shapes.
@@ -1694,6 +1705,56 @@ Defines the types of points on Bézier curves.
 * `3` Disconnected - disconnected branches.
 * `4` OnlyFrom - only From branch.
 * `5` OnlyTo - only To branch.
+
+### <a name="DataFieldType"></a>DataFieldType Enum
+Defines the type of generated text.
+
+* `0` Unknown
+* `1` FullName
+* `2` FirstName
+* `3` LastName
+* `4` Phone
+* `5` Email
+* `6` FullAddress
+* `7` State
+* `8` City
+* `9` ZipCode
+* `10` Theme
+* `11` Header
+* `12` Paragraph
+* `13` Company
+* `14` Department
+* `15` JobTitle
+* `16` Amount
+* `17` CreditCard
+* `18` Day
+* `19` DayOfWeek
+* `20` Year
+* `21` Month
+* `22` DateSlash
+* `23` DateDot
+* `24` DateFull
+* `25` Time12
+* `26` Time24
+* `27` Country
+* `28` Language
+* `29` Url
+* `30` UserName
+* `31` FileName
+
+### <a name="DataType"></a>DataType Enum
+Defines the category of generated text.
+
+* `0` Unknown
+* `1` Address
+* `2` Article
+* `3` Business
+* `4` Country
+* `5` Date
+* `6` Language
+* `7` Person
+* `8` Technology
+* `9` Time
 
 ### <a name="ExpressionFunction"></a>ExpressionFunction Enum
 
@@ -1882,6 +1943,14 @@ Defines the scale type for exported objects.
 * `1` Width
 * `2` Height
 
+### <a name="SideType"></a>SideType Enum
+Side of a layer bound used as a measurement endpoint.
+
+* `0` Left - left side.
+* `1` Right - right side.
+* `2` Top - top side.
+* `3` Bottom - bottom side.
+
 ### <a name="TextBehavior"></a>TextBehavior Enum
 Defines textbox behavior options.
 
@@ -1916,95 +1985,6 @@ Defines how a set of layers is aligned vertically.
 * `1` Center - layers are vertically centered.
 * `2` Bottom - layers are aligend to the bottom.
 * `3` Distribute - layers are vertically justified.
-
-### <a name="DataInfo"></a>DataInfo
-Information about auto generated texts. _//Lunacy Specific_
-
-* Type: [DataType](#DataType) = `Unknown` - category of generated text (person, address, date, etc.).
-* Field: [DataFieldType](#DataFieldType) = `Unknown` - type of generated text (full name or first name, city or ZIP code, etc.).
-* Format: [string](#string) - format for Data Type. Used for Date/Time values.
-
-### <a name="Measurement"></a>Measurement
-A persistent distance measurement between two layers. _//Lunacy Specific_
-
-* Start: [GUID](#GUID) - identifier of the layer at the start of the measurement.
-* End: [GUID](#GUID) - identifier of the layer at the end of the measurement.
-* StartSide: [SideType](#SideType) = `Left` - bound side used on the start layer.
-* EndSide: [SideType](#SideType) = `Left` - bound side used on the end layer.
-* StartPos: [float](#float) = `0` - normalized position along the start bound.
-* Text: [string](#string) - optional custom measurement label.
-
-### <a name="ProgressiveBlurPoint"></a>ProgressiveBlurPoint
-A radius stop on a progressive layer blur axis. _//Lunacy Specific_
-
-* Position: [float](#float) = `0` - fraction along the blur axis, from 0 at its start to 1 at its end.
-* Radius: [float](#float) = `0` - blur radius at this position, from 0 to 1024 document units.
-
-### <a name="BackgroundRemovalState"></a>BackgroundRemovalState Enum
-Background removal procedure info. _//Lunacy Specific_
-
-* `0` None
-* `1` InProgress
-* `2` Done
-* `3` Failed
-
-### <a name="DataFieldType"></a>DataFieldType Enum
-Defines the type of generated text. _//Lunacy Specific_
-
-* `0` Unknown
-* `1` FullName
-* `2` FirstName
-* `3` LastName
-* `4` Phone
-* `5` Email
-* `6` FullAddress
-* `7` State
-* `8` City
-* `9` ZipCode
-* `10` Theme
-* `11` Header
-* `12` Paragraph
-* `13` Company
-* `14` Department
-* `15` JobTitle
-* `16` Amount
-* `17` CreditCard
-* `18` Day
-* `19` DayOfWeek
-* `20` Year
-* `21` Month
-* `22` DateSlash
-* `23` DateDot
-* `24` DateFull
-* `25` Time12
-* `26` Time24
-* `27` Country
-* `28` Language
-* `29` Url
-* `30` UserName
-* `31` FileName
-
-### <a name="DataType"></a>DataType Enum
-Defines the category of generated text. _//Lunacy Specific_
-
-* `0` Unknown
-* `1` Address
-* `2` Article
-* `3` Business
-* `4` Country
-* `5` Date
-* `6` Language
-* `7` Person
-* `8` Technology
-* `9` Time
-
-### <a name="SideType"></a>SideType Enum
-Side of a layer bound used as a measurement endpoint. _//Lunacy Specific_
-
-* `0` Left - left side.
-* `1` Right - right side.
-* `2` Top - top side.
-* `3` Bottom - bottom side.
 
 ### <a name="ColorOverride"></a>ColorOverride
 Defines color overrides for components. _//Sketch Compatibility_
@@ -2064,6 +2044,7 @@ Controls the use of suffixes/prefixes in the names of export files. _//Sketch Co
 * Existing `styleId` and legacy `textStyleId` / `layerStyleId` aliases retain their fill-style meaning. Earlier readers do not retain the four new override references when saving a document.
 
 ### Version 11 - 27.09.2026
+* Save deleted boolean and text variable bindings in component properties and instance settings as their existing literal fallbacks, without live variable IDs.
 * Accept empty font variation objects in text layers, text styles, and inline styles.
 * Skip malformed argument values in bindings when loading a document, so one damaged binding does not prevent the rest of the document from opening.
 * Added glass blur type `4` and its light angle, light intensity, refraction, depth, dispersion, frost, and splay settings.
