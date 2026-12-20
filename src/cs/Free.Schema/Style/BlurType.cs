@@ -27,6 +27,5 @@ public enum BlurType : byte
     /// <summary>
     /// Layer blur with a radius that varies along an axis.
     /// </summary>
-    [LunacySpecific]
     Progressive = 5
 }

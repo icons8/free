@@ -10,6 +10,7 @@
 * Existing `styleId` and legacy `textStyleId` / `layerStyleId` aliases retain their fill-style meaning. Earlier readers do not retain the four new override references when saving a document.
 
 ### Version 11 - 27.09.2026
+* Save deleted boolean and text variable bindings in component properties and instance settings as their existing literal fallbacks, without live variable IDs.
 * Accept empty font variation objects in text layers, text styles, and inline styles.
 * Skip malformed argument values in bindings when loading a document, so one damaged binding does not prevent the rest of the document from opening.
 * Added glass blur type `4` and its light angle, light intensity, refraction, depth, dispersion, frost, and splay settings.
