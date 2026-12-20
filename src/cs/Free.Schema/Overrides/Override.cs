@@ -83,7 +83,7 @@ public sealed class Override
     /// </summary>
     public Guid? EffectsId { get; set; }
     /// <summary>
-    /// Identifier of the text style applied by this override. An all-zero GUID explicitly removes the text-style link; omission inherits the source. In versions through 13, textStyleId referred to a fill style instead.
+    /// Identifier of the text style applied by this override. An all-zero GUID explicitly removes the text-style link; omission inherits the source.
     /// </summary>
     public Guid? TextStyleId { get; set; }
     /// <summary>
