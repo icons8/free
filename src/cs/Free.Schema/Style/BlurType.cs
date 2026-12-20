@@ -23,5 +23,9 @@ public enum BlurType : byte
     /// <summary>
     /// Glass effect with refraction, lighting, dispersion, and background frost.
     /// </summary>
-    Glass = 4
+    Glass = 4,
+    /// <summary>
+    /// Layer blur with a radius that varies along an axis.
+    /// </summary>
+    Progressive = 5
 }

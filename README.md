@@ -1086,7 +1086,7 @@ Defines auto layout settings.
 * Wrap: [bool](#bool) = `false` - if wrapping is enabled.
 
 ### <a name="BlurEffect"></a>BlurEffect
-Defines the settings of a blur or glass effect. Glass uses its own frost radius; Radius applies to other blur types.
+Defines the settings of a blur or glass effect. Glass uses its frost radius. Progressive blur uses the radii of its stops. Other blur types use Radius.
 
 * Saturation: [float](#float) = `1` - saturation. Only for background blur.
 * Radius: [float](#float) = `10` - blur Radius.
@@ -1107,6 +1107,9 @@ Defines the settings of a blur or glass effect. Glass uses its own frost radius;
 * GlassFrostId: [GUID](#GUID) - float variable identifier for GlassFrost. Numeric values provide fallbacks; percentage variables use 0 to 100.
 * GlassSplayId: [GUID](#GUID) - float variable identifier for GlassSplay. Numeric values provide fallbacks; percentage variables use 0 to 100.
 * Center: [Point](#Point) = `[0.5,0.5]` - zoom Blur Center
+* ProgressiveFrom: [Point](#Point) = `[0.5,0]` - start of the progressive layer blur axis, in coordinates relative to the layer bounds.
+* ProgressiveTo: [Point](#Point) = `[0.5,1]` - end of the progressive layer blur axis, in coordinates relative to the layer bounds.
+* ProgressivePoints: [ProgressiveBlurPoint[]](#ProgressiveBlurPoint) - radius stops along the progressive layer blur axis. If omitted, the stops are radius 0 at position 0 and radius 5 at position 1.
 * Enabled: [bool](#bool) = `true` - if the blur is enabled.
 * Type: [BlurType](#BlurType) = `Gaussian` - sets the blur type.
 
@@ -1270,7 +1273,11 @@ Defines overrides for components.
 * ArcStartAngle: [float?](#float) - start angle for donuts measured clockwise from the X axis.
 * CornerRadius: [float[]](#float) - corner radius value.
 * SmoothCorners: [bool?](#bool) - if smooth corners are enabled.
-* StyleId: [GUID?](#GUID) - identifier of the style applied to a layer.
+* FillsId: [GUID?](#GUID) - identifier of the fill style applied by this override. An all-zero GUID explicitly removes the fill-style link; omission inherits the source.
+* BordersId: [GUID?](#GUID) - identifier of the color style applied to borders. An all-zero GUID explicitly removes the border-style link; omission inherits the source.
+* EffectsId: [GUID?](#GUID) - identifier of the effect style applied by this override. An all-zero GUID explicitly removes the effect-style link; omission inherits the source.
+* TextStyleId: [GUID?](#GUID) - identifier of the text style applied by this override. An all-zero GUID explicitly removes the text-style link; omission inherits the source.
+* GridsId: [GUID?](#GUID) - identifier of the guide style applied by this override. An all-zero GUID explicitly removes the guide-style link; omission inherits the source.
 * Tint: [Color?](#Color) - defines the tint color.
 * TintId: [GUID?](#GUID) - tint identifier.
 * Fills: [Fill[]](#Fill) - list of fills applied to a layer.
@@ -1349,6 +1356,12 @@ Defines the image fill options.
 * Rotation: [float](#float) = `0` - image rotation value, in degrees. Applicable to all types, except for crop.
 * TileScale: [float](#float) = `1` - tile scale value. Applicable to the tile type only.
 * Transform: [Matrix?](#Matrix) - defines how the image is cropped. Applicable to the crop type only.
+
+### <a name="ProgressiveBlurPoint"></a>ProgressiveBlurPoint
+A radius stop on a progressive layer blur axis.
+
+* Position: [float](#float) = `0` - fraction along the blur axis, from 0 at its start to 1 at its end.
+* Radius: [float](#float) = `0` - blur radius at this position, from 0 to 1024 document units.
 
 ### <a name="PrototypeViewport"></a>PrototypeViewport
 This is a frame preset. Also used to determine viewport size for a large frame to scroll it properly.
@@ -1578,6 +1591,7 @@ Defines the blur type.
 * `2` Zoom - zoom blur.
 * `3` Background - background blur.
 * `4` Glass - glass effect with refraction, lighting, dispersion, and background frost.
+* `5` Progressive - layer blur with a radius that varies along an axis.
 
 ### <a name="BoolOp"></a>BoolOp Enum
 Types of boolean operations used to combine shapes.
@@ -2019,6 +2033,20 @@ Controls the use of suffixes/prefixes in the names of export files. _//Sketch Co
 * `2` PrimaryPrefix - indicates that the file name comes with a user-defined prefix.
 
 ## Changelog
+
+### Version 14 - 20.12.2026
+* Component overrides now use the same style references as layers. Read `styleId` and `layerStyleId` as `fillsId`, `borderStyleId` as `bordersId`, `effectStyleId` as `effectsId`, `textStyleLinkId` as `textStyleId`, and `guideStyleId` as `gridsId`.
+* Older readers may misapply text overrides as fills and discard other style references.
+* Omission still inherits the source link. An all-zero GUID explicitly removes the link.
+
+### Version 13 - 05.12.2026
+* Added progressive layer blur (`type: 5`) to layers, effect styles, and component effect overrides. Glass retains `type: 4`.
+* Progressive blur records its axis as `progressiveFrom` and `progressiveTo`, and its radius stops as `progressivePoints`. Earlier readers do not support this effect.
+
+### Version 12 - 28.10.2026
+* Added distinct component override references for border, effect, text, and guide styles: `borderStyleId`, `effectStyleId`, `textStyleLinkId`, and `guideStyleId`.
+* Omitting a style-reference field inherits the source link. An explicit all-zero GUID removes the link for that slot.
+* Fill overrides continue to use `styleId`. Earlier readers do not retain the four new override references when saving a document.
 
 ### Version 11 - 27.09.2026
 * Save deleted boolean and text variable bindings in component properties and instance settings as their existing literal fallbacks, without live variable IDs.

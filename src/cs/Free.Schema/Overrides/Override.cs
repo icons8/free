@@ -71,9 +71,25 @@ public sealed class Override
     /// </summary>
     public bool? SmoothCorners { get; set; }
     /// <summary>
-    /// Identifier of the style applied to a layer.
+    /// Identifier of the fill style applied by this override. An all-zero GUID explicitly removes the fill-style link; omission inherits the source.
     /// </summary>
-    public Guid? StyleId { get; set; }
+    public Guid? FillsId { get; set; }
+    /// <summary>
+    /// Identifier of the color style applied to borders. An all-zero GUID explicitly removes the border-style link; omission inherits the source.
+    /// </summary>
+    public Guid? BordersId { get; set; }
+    /// <summary>
+    /// Identifier of the effect style applied by this override. An all-zero GUID explicitly removes the effect-style link; omission inherits the source.
+    /// </summary>
+    public Guid? EffectsId { get; set; }
+    /// <summary>
+    /// Identifier of the text style applied by this override. An all-zero GUID explicitly removes the text-style link; omission inherits the source.
+    /// </summary>
+    public Guid? TextStyleId { get; set; }
+    /// <summary>
+    /// Identifier of the guide style applied by this override. An all-zero GUID explicitly removes the guide-style link; omission inherits the source.
+    /// </summary>
+    public Guid? GridsId { get; set; }
     /// <summary>
     /// Defines the tint color.
     /// </summary>

@@ -227,6 +227,7 @@ Has all properties of `Argument`, plus:
 * GUID glassDispersionId
 * GUID glassFrostId
 * GUID glassSplayId
+* ProgressiveBlurPoint[] progressivePoints
 * BlurType type = 0
 
 ## DataInfo — Information about auto generated texts.
@@ -306,6 +307,11 @@ Has all properties of `Argument`, plus:
 * string image
 * Matrix? transform - defines how the image is cropped. Applicable to the crop type only.
 
+## ProgressiveBlurPoint — A radius stop on a progressive layer blur axis.
+
+* float position = 0
+* float radius = 0
+
 ## PrototypeViewport — This is a frame preset. Also used to determine viewport size for a large frame to scroll it properly.
 
 * GUID id
@@ -350,6 +356,7 @@ Has all properties of `Argument`, plus:
 2. zoom
 3. background
 4. glass
+5. progressive
 
 ## Enum BoolOp — Types of boolean operations used to combine shapes.
 

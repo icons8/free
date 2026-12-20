@@ -1,5 +1,19 @@
 ## Changelog
 
+### Version 14 - 20.12.2026
+* Component overrides now use the same style references as layers. Read `styleId` and `layerStyleId` as `fillsId`, `borderStyleId` as `bordersId`, `effectStyleId` as `effectsId`, `textStyleLinkId` as `textStyleId`, and `guideStyleId` as `gridsId`.
+* Older readers may misapply text overrides as fills and discard other style references.
+* Omission still inherits the source link. An all-zero GUID explicitly removes the link.
+
+### Version 13 - 05.12.2026
+* Added progressive layer blur (`type: 5`) to layers, effect styles, and component effect overrides. Glass retains `type: 4`.
+* Progressive blur records its axis as `progressiveFrom` and `progressiveTo`, and its radius stops as `progressivePoints`. Earlier readers do not support this effect.
+
+### Version 12 - 28.10.2026
+* Added distinct component override references for border, effect, text, and guide styles: `borderStyleId`, `effectStyleId`, `textStyleLinkId`, and `guideStyleId`.
+* Omitting a style-reference field inherits the source link. An explicit all-zero GUID removes the link for that slot.
+* Fill overrides continue to use `styleId`. Earlier readers do not retain the four new override references when saving a document.
+
 ### Version 11 - 27.09.2026
 * Save deleted boolean and text variable bindings in component properties and instance settings as their existing literal fallbacks, without live variable IDs.
 * Accept empty font variation objects in text layers, text styles, and inline styles.
