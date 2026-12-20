@@ -1,5 +1,10 @@
 ## Changelog
 
+### Version 14 - 20.12.2026
+* Component overrides now use the same style references as layers. Read `styleId` and `layerStyleId` as `fillsId`, `borderStyleId` as `bordersId`, `effectStyleId` as `effectsId`, `textStyleLinkId` as `textStyleId`, and `guideStyleId` as `gridsId`.
+* Check the version in `meta.json` before reading override `textStyleId`. Through version 13 it is a fill alias. From version 14 it identifies a text style. Older readers may misapply text overrides as fills and discard other style references.
+* Omission still inherits the source link. An all-zero GUID explicitly removes the link.
+
 ### Version 13 - 05.12.2026
 * Added progressive layer blur (`type: 5`) to layers, effect styles, and component effect overrides. Glass retains `type: 4`.
 * Progressive blur records its axis as `progressiveFrom` and `progressiveTo`, and its radius stops as `progressivePoints`. Earlier readers do not support this effect.

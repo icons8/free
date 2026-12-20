@@ -1273,11 +1273,11 @@ Defines overrides for components.
 * ArcStartAngle: [float?](#float) - start angle for donuts measured clockwise from the X axis.
 * CornerRadius: [float[]](#float) - corner radius value.
 * SmoothCorners: [bool?](#bool) - if smooth corners are enabled.
-* StyleId: [GUID?](#GUID) - identifier of the fill style applied by this override. An all-zero GUID explicitly removes the fill-style link; omission inherits the source. The legacy textStyleId and layerStyleId aliases retain their fill-style meaning.
-* BorderStyleId: [GUID?](#GUID) - identifier of the color style applied to borders. An all-zero GUID explicitly removes the border-style link; omission inherits the source.
-* EffectStyleId: [GUID?](#GUID) - identifier of the effect style applied by this override. An all-zero GUID explicitly removes the effect-style link; omission inherits the source.
-* TextStyleLinkId: [GUID?](#GUID) - identifier of the text style applied by this override. An all-zero GUID explicitly removes the text-style link; omission inherits the source. This field is distinct from the legacy textStyleId fill-style alias.
-* GuideStyleId: [GUID?](#GUID) - identifier of the guide style applied by this override. An all-zero GUID explicitly removes the guide-style link; omission inherits the source.
+* FillsId: [GUID?](#GUID) - identifier of the fill style applied by this override. An all-zero GUID explicitly removes the fill-style link; omission inherits the source.
+* BordersId: [GUID?](#GUID) - identifier of the color style applied to borders. An all-zero GUID explicitly removes the border-style link; omission inherits the source.
+* EffectsId: [GUID?](#GUID) - identifier of the effect style applied by this override. An all-zero GUID explicitly removes the effect-style link; omission inherits the source.
+* TextStyleId: [GUID?](#GUID) - identifier of the text style applied by this override. An all-zero GUID explicitly removes the text-style link; omission inherits the source. In versions through 13, textStyleId referred to a fill style instead.
+* GridsId: [GUID?](#GUID) - identifier of the guide style applied by this override. An all-zero GUID explicitly removes the guide-style link; omission inherits the source.
 * Tint: [Color?](#Color) - defines the tint color.
 * TintId: [GUID?](#GUID) - tint identifier.
 * Fills: [Fill[]](#Fill) - list of fills applied to a layer.
@@ -2033,6 +2033,11 @@ Controls the use of suffixes/prefixes in the names of export files. _//Sketch Co
 * `2` PrimaryPrefix - indicates that the file name comes with a user-defined prefix.
 
 ## Changelog
+
+### Version 14 - 20.12.2026
+* Component overrides now use the same style references as layers. Read `styleId` and `layerStyleId` as `fillsId`, `borderStyleId` as `bordersId`, `effectStyleId` as `effectsId`, `textStyleLinkId` as `textStyleId`, and `guideStyleId` as `gridsId`.
+* Check the version in `meta.json` before reading override `textStyleId`. Through version 13 it is a fill alias. From version 14 it identifies a text style. Older readers may misapply text overrides as fills and discard other style references.
+* Omission still inherits the source link. An all-zero GUID explicitly removes the link.
 
 ### Version 13 - 05.12.2026
 * Added progressive layer blur (`type: 5`) to layers, effect styles, and component effect overrides. Glass retains `type: 4`.
