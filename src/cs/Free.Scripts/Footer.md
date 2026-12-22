@@ -1,6 +1,7 @@
 ## Changelog
 
 ### Version 14 - 20.12.2026
+* Clarified field order for all JSON objects. When present, `_t` comes first. The `id` field immediately follows `_t` or comes first if `_t` is absent.
 * Component overrides now use the same style references as layers. Read `styleId` and `layerStyleId` as `fillsId`, `borderStyleId` as `bordersId`, `effectStyleId` as `effectsId`, `textStyleLinkId` as `textStyleId`, and `guideStyleId` as `gridsId`.
 * Older readers may misapply text overrides as fills and discard other style references.
 * Omission still inherits the source link. An all-zero GUID explicitly removes the link.

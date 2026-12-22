@@ -6,7 +6,7 @@ namespace Free.Schema;
 public class InstanceSetting : Argument
 {
     /// <summary>
-    /// Component property id. Required. Should be first.
+    /// Component property ID. Required. Must be first.
     /// </summary>
     public Guid Id { get; set; }
 }

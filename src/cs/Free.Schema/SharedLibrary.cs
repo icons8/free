@@ -7,13 +7,13 @@ namespace Free.Schema;
 public class SharedLibrary
 {
     /// <summary>
-    /// URL to the Library. Can be http link or local path (local is not supported in Lunacy yet).
-    /// </summary>
-    public string? Url { get; set; }
-    /// <summary>
     /// Unique library document identifier.
     /// </summary>
     public Guid Id { get; set; }
+    /// <summary>
+    /// URL to the Library. Can be http link or local path (local is not supported in Lunacy yet).
+    /// </summary>
+    public string? Url { get; set; }
     /// <summary>
     /// Library name.
     /// </summary>

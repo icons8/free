@@ -97,7 +97,7 @@ We didn't rush the development and release of this format. We worked on it for a
 ## Key differences from the Sketch format
 
 * All fields have short, understandable names. For example, ``"hidden": true``.
-* The object type field is given a concise name, ``"_t,"`` and is only specified where necessary, which is in just three places: layer type, layout guide type, and layout type.
+* The `_t` field identifies the object type. It appears only where the schema calls for a type discriminator.
 * If a value is default, it is simply omitted from the file, even for complex objects.
 * All GUIDs are written as ShortGUIDs, which are the base64 serialization of the byte data of the GUID. They retain all the GUID data but occupy 39% less space:
 
@@ -293,6 +293,16 @@ In Lunacy's FREE format the same will take only **91 characters**. A 18-fold dif
 ## Plans
 
 After fully adapting the new format and polishing it, we plan to develop, test, and, once acceptable results are achieved, introduce support for a binary variation of the format. This means that within the ZIP archive, you'll have .BIN files instead of .JSON. The idea is to maintain the same structure and practices but represent the data in the most efficient manner. Additionally, in the case of providing such serialization options, we will offer a converter that will be able to convert the data to JSON and back, preserving user-readability and maximum file size efficiency. If successful, we can attain the efficiency of the .fig format without its drawbacks.
+
+## JSON field order
+
+The following rules apply to every FREE JSON object, including nested objects and objects in arrays.
+
+* When present, `_t` must be the first field.
+* If both `_t` and `id` are present, `id` must be the second field, immediately after `_t`.
+* Without `_t`, `id` must come first whenever present.
+
+Each object’s schema determines which fields are required. Preserve this order when writing or transforming FREE JSON.
 
 ## Base Types
 
@@ -665,7 +675,7 @@ Base class of variable.
 ### <a name="VariableCollection"></a>VariableCollection
 Collection of variables.
 
-* Id: [GUID](#GUID) - unique identifier.
+* Id: [GUID](#GUID) - unique identifier. Must be first.
 * Name: [string](#string) - name of variable collection.
 * Themes: [VariableTheme[]](#VariableTheme) - list of variable theme names in this collection.
 * Variables: [Variable[]](#Variable) - list of variables inside collection.
@@ -1044,7 +1054,7 @@ Setting allows you to set a value for an instance property from a component.
 
 Has all properties of [`Argument`](#Argument), plus:
 
-* Id: [GUID](#GUID) - component property id. Required. Should be first.
+* Id: [GUID](#GUID) - component property ID. Required. Must be first.
 
 ### <a name="MapEntry"></a>MapEntry
 Map Entry. Has Key and Argument value.
@@ -1401,8 +1411,8 @@ Defines the shadow options.
 ### <a name="SharedLibrary"></a>SharedLibrary
 Contains components, styles and variables from external library that is used in current document. Every file in the shared folder is Shared Library.
 
-* Url: [string](#string) - uRL to the Library. Can be http link or local path (local is not supported in Lunacy yet).
 * Id: [GUID](#GUID) - unique library document identifier.
+* Url: [string](#string) - uRL to the Library. Can be http link or local path (local is not supported in Lunacy yet).
 * Name: [string](#string) - library name.
 * VariableCollections: [VariableCollection[]](#VariableCollection) - variable collections from a shared library.
 * ColorStyles: [ColorStyle[]](#ColorStyle) - color styles stored in the document.
@@ -2035,6 +2045,7 @@ Controls the use of suffixes/prefixes in the names of export files. _//Sketch Co
 ## Changelog
 
 ### Version 14 - 20.12.2026
+* Clarified field order for all JSON objects. When present, `_t` comes first. The `id` field immediately follows `_t` or comes first if `_t` is absent.
 * Component overrides now use the same style references as layers. Read `styleId` and `layerStyleId` as `fillsId`, `borderStyleId` as `bordersId`, `effectStyleId` as `effectsId`, `textStyleLinkId` as `textStyleId`, and `guideStyleId` as `gridsId`.
 * Older readers may misapply text overrides as fills and discard other style references.
 * Omission still inherits the source link. An all-zero GUID explicitly removes the link.

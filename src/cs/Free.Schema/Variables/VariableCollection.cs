@@ -6,7 +6,7 @@ namespace Free.Schema;
 public sealed class VariableCollection
 {
     /// <summary>
-    /// Unique identifier.
+    /// Unique identifier. Must be first.
     /// </summary>
     public Guid Id { get; set; }
     
